@@ -1,0 +1,22 @@
+[project]
+name = "bloodmnist-fl"
+version = "1.0.0"
+description = "Federated Learning on BloodMNIST"
+dependencies = [
+    "flwr>=1.0.0",
+    "medmnist",
+    "torch",
+    "torchvision",
+]
+
+[tool.flwr.app]
+stack = "python"
+publisher = "chastity"
+
+[tool.flwr.app.components]
+serverapp = "server_app:app"
+clientapp = "client_app:app"
+
+# YEH SECTION BILKUL AISE HI LIKHNA
+[tool.flwr.federations.local-simulation]
+options.num-supernodes = 3
